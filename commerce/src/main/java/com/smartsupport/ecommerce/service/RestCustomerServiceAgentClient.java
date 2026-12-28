@@ -1,0 +1,25 @@
+package com.smartsupport.ecommerce.service;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.smartsupport.ecommerce.dto.AgentChatRequest;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClient;
+
+@Service
+public class RestCustomerServiceAgentClient implements CustomerServiceAgentClient {
+
+    private final RestClient customerServiceAgentRestClient;
+
+    public RestCustomerServiceAgentClient(RestClient customerServiceAgentRestClient) {
+        this.customerServiceAgentRestClient = customerServiceAgentRestClient;
+    }
+
+    @Override
+    public JsonNode chat(AgentChatRequest request) {
+        return customerServiceAgentRestClient.post()
+            .uri("/chat")
+            .body(request)
+            .retrieve()
+            .body(JsonNode.class);
+    }
+}
