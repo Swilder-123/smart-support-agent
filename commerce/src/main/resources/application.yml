@@ -21,6 +21,10 @@ spring:
     default-property-inclusion: non_null
 
 management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
   endpoints:
     web:
       exposure:

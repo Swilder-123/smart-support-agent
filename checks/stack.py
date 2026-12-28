@@ -27,7 +27,8 @@ def data(response):
 
 def run(agent, shop):
     wait_for(agent, "/health")
-    wait_for(shop, "/actuator/health")
+    # Spring Boot 在 CommandLineRunner 写完初始订单与售后记录后才会接受流量。
+    wait_for(shop, "/actuator/health/readiness")
     for path in ("/", "/admin/"):
         page = shop.get(path)
         assert page.is_success and "智能客服Agent" in page.text
@@ -36,7 +37,8 @@ def run(agent, shop):
     for _ in range(2):
         report = agent.post("/eval/run", json={}).raise_for_status().json()
         assert report["total"] >= 16 and not report["failed"], [
-            case["case_id"] for case in report["results"] if not case["passed"]
+            (case["case_id"], case["failure_categories"], case["actual_answer"])
+            for case in report["results"] if not case["passed"]
         ]
 
     def login(name, password):

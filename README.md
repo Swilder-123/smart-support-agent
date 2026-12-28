@@ -15,7 +15,7 @@ docker compose up -d --build
 docker compose ps
 ```
 
-不填模型密钥即可启动。MySQL 首次初始化需要一些时间，[业务健康检查](http://127.0.0.1:18081/actuator/health) 返回 `UP` 后即可登录。
+不填模型密钥即可启动。首次初始化数据库需要一些时间，[业务就绪检查](http://127.0.0.1:18081/actuator/health/readiness) 返回 `UP` 后即可登录。
 
 | 入口 | 用途 | 本地账号 |
 | --- | --- | --- |
